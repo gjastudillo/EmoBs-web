@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluación de vídeos educativos</title>
+<link rel="stylesheet" href="styles/mystyles.css">
+</head>
+<body>
+<p>El experimento ha concluido. ¡Te agradecemos tu participación!</p><img class="imgvideo" src="img/muchasgracias.jpg" alt="Muchas gracias">
+<script src="js/comun.js"></script>
+<script>
+const e = leer();
+if (e) enviar({ accion: "fin", id: e.id }).catch(() => {});
+</script>
+</body>
+</html>

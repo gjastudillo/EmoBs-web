@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluación de vídeos educativos</title>
+<link rel="stylesheet" href="styles/mystyles.css">
+</head>
+<body>
+<form id="f" class="tarjeta">
+<p>Indica a continuación tu clave o código de identificación. Para formarlo tené en cuenta los siguiente:</p>
+<p>C1: Primera letra del apellido de tu madre<br>C2: Tercer dígito de tu DNI<br>C3: Última letra de tu primer nombre<br>C4: Primera letra del mes en que naciste<br>C5: Primer dígito o primera letra del nombre de la calle donde resides habitualmente</p>
+<p></p><img src="img/candado.png" alt="clave" width="100">
+<br><input type="text" name="clave" aria-label="Código de identificación" required ></p>
+<p><label>¿Cuál es tu edad?<br><input type="number" name="edad" min="18" max="99" required></label></p>
+<p><label>Indica tu sexo<br><select name="sexo" required><option value="">Elegir…</option><option>Hombre</option><option>Mujer</option><option>Prefiero no informarlo</option></select></label></p><h3>¿Dónde cursas tus estudios?</h3><p><label>Facultad/Escuela<br><input type="text" name="facultad" required ></label></p><p><label>Universidad<br><input type="text" name="universidad" required ></label></p><p><label>¿En qué nivel educativo estás actualmente?<br><select name="nivel" required><option value="">Elegir…</option><option>Grado</option><option>Posgrado</option><option>Otro</option></select></label></p><p><label>¿A qué área pertenece tu carrera?<br><select name="area" required><option value="">Elegir…</option><option>Técnicas (Agronomía, Informática, Telecomunicaciones, Ingenierías, etc.)</option><option>Humanidades (Filosofía, Ciencias de la Educación, Sociología, Bellas Artes, etc.)</option><option>Experimentales (Química, Física, Matemática, Medicina, Veterinaria, etc.)</option></select></label></p><p><label>¿En qué país?<br><input type="text" name="pais" required ></label></p>
+<details><summary><u>Clic para leer el consentimiento informado</u></summary>
+<div class="texto">
+<h3>Emociones y videos: información y consentimiento</h3>
+<p>¡Hola, gracias por interesarte en este proyecto! El objetivo del estudio es identificar las emociones de las personas al ver videos, para mejorar su experiencia en aplicaciones educativas.</p>
+<p><b>Qué harás.</b> Verás un video de relajación y luego cuatro videos. Después de cada uno de estos cuatro, responderás cómo te sientes y qué te pareció. La actividad dura aproximadamente 30 minutos.</p>
+<p><b>Participación voluntaria.</b> Puedes abandonar en cualquier momento, sin dar explicaciones, cerrando la página. Si quieres que se borren tus respuestas, escribe indicando tu código.</p>
+<p><b>Tus datos.</b> Se registran tu código, datos demográficos, respuestas e información sobre la reproducción de los videos. No se pide tu nombre. Los datos se usarán solo para esta investigación y no se cederán a terceros. Se almacenan en servicios de Google, cuyos servidores pueden estar fuera de tu país. Las publicaciones científicas presentarán datos agrupados, sin identificarte.</p>
+<p><b>Contacto.</b> Responsable: Gustavo Astudillo. Para consultas o para conocer los resultados, escribe a <a href="mailto:astudillo@exactas.unlpam.edu.ar">astudillo@exactas.unlpam.edu.ar</a>.</p>
+</div></details>
+<p><label><input type="checkbox" required> He leído la información y acepto participar.</label></p>
+<button class="buttonSoloContinuar">Continuar</button>
+</form>
+<p><img src="img/EINA UNIZAR gris.png" alt="EINA" width="250"> <img src="img/logo fi unlp gris.png" alt="FI-UNLP" width="250"> <img src="img/logo FCEyN gris.png" alt="FCEyN" width="250"></p>
+<script src="js/comun.js"></script>
+<script>
+const id = (leer() || {}).id || Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+$("f").onsubmit = async ev => {
+  ev.preventDefault();
+  const b = ev.target.querySelector("button");
+  b.disabled = true;
+  const d = Object.fromEntries(new FormData(ev.target));
+  try {
+    const r = await enviar({ ...d, accion: "registro", id, consentimiento: "web-2026-12" });
+    grabar({ id, clave: d.clave, videos: r.videos, i: 0 });
+    ir("relax.html");
+  } catch (e) {
+    alert("No se pudo conectar. Inténtalo de nuevo.");
+    b.disabled = false;
+  }
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluación de vídeos educativos</title>
+<link rel="stylesheet" href="styles/mystyles.css">
+</head>
+<body>
+<p>Haz clic en PLAY para iniciar el video y, cuando finalice, en Continuar.</p><video id="v" src="videos/calma-cielo-musica-short.mp4" poster="img/poster_sky.jpg" preload="metadata" playsinline></video>
+<div id="barra"><div id="progreso"></div></div>
+<p><button id="play" class="buttonPlay">PLAY</button> <button id="sig" class="buttonContinuar">Continuar</button></p>
+<script src="js/comun.js"></script>
+<script>
+if (!leer()) ir("index.html");
+const medir = reproductor($("v"));
+$("sig").onclick = () => medir().inicio ? ir("video.html") : alert("Antes de continuar, presiona PLAY y mira el video.");
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluación de vídeos educativos</title>
+<link rel="stylesheet" href="styles/mystyles.css">
+</head>
+<body>
+<p>Aquí tienes el formulario para evaluar el video anterior.</p><form id="f"><div id="preguntas"></div><button class="buttonSoloContinuar">Continuar</button></form>
+<script src="js/comun.js"></script>
+<script>
+const e = leer();
+if (!e || !e.medidas) ir("index.html");
+const escala = (nombre, titulo, n, izq, der, img) =>
+  `<fieldset class="escala"><h3>${titulo}</h3>${img ? `<img src="img/${img}" alt="" height="125"><br>` : ""}${izq} ` +
+  Array.from({ length: n }, (_, i) => `<label><input type="radio" name="${nombre}" value="${i + 1}" required> ${i + 1}</label>`).join("") +
+  ` ${der}</fieldset>`;
+$("preguntas").innerHTML =
+  escala("valence", "¿Cómo calificarías tu estado emocional luego de ver el video anterior, entre negativo y positivo?", 9, "Negativ@", "Positiv@", "SAM-valence.png") +
+  escala("arousal", "¿Cómo calificarías tu estado emocional luego de ver el video anterior, entre baja energía (más calmad@) y alta energía (más eufóric@)?", 9, "Baja energía", "Alta energía", "SAM-arousal.png") +
+  escala("isBoredVideo", "¿El video te ha parecido?", 5, "Muy aburrido", "Muy entretenido") +
+  escala("areYouFeel", "¿Cómo te sientes en este momento?", 5, "Aburrid@", "Activ@") +
+  `<fieldset class="escala"><h3>Cuánto conozco sobre el tema que aborda el video que acabo de ver:</h3>` +
+  ["No conozco nada", "Sólo un poco", "Conozco del tema", "Conozco bastante", "Soy un experto"]
+    .map((t, i) => `<label><input type="radio" name="iknowtopic" value="${i + 1}" required> ${t}</label>`).join("") + `</fieldset>`;
+$("f").onsubmit = async ev => {
+  ev.preventDefault();
+  const b = ev.target.querySelector("button");
+  b.disabled = true;
+  try {
+    await enviar({ ...Object.fromEntries(new FormData(ev.target)), ...e.medidas,
+      accion: "evaluacion", id: e.id, clave: e.clave, orden: e.i + 1, video: e.videos[e.i] });
+    e.i++;
+    delete e.medidas;
+    grabar(e);
+    ir(e.i < e.videos.length ? "video.html" : "muchasgracias.html");
+  } catch (x) {
+    alert("No se guardó. Revisa tu conexión y presiona Continuar otra vez.");
+    b.disabled = false;
+  }
+};
+</script>
+</body>
+</html>

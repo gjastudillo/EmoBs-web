@@ -1,0 +1,53 @@
+:root{--fondo:#e9ebee;--panel:#fff;--texto:#1f2633;--azul:#24437a;--bordo:rgba(149,10,14);--borde:#cdd3dc}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Roboto,Arial,Helvetica,sans-serif;line-height:1.5;color:var(--texto);background:var(--fondo);
+  max-width:860px;margin:0 auto;padding:24px 16px 40px;text-align:center}
+img,video{max-width:100%;height:auto}
+
+/* Encabezado */
+h1{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+  font-size:1.5rem;color:var(--azul);padding-bottom:16px;margin-bottom:24px;border-bottom:3px solid var(--azul)}
+h1 img{max-height:64px;width:auto}
+h3{font-size:1.05rem;margin-bottom:12px}
+p{margin:14px 0}
+
+/* Campos */
+label{cursor:pointer}
+input[type=text],input[type=number],select{width:min(100%,380px);margin-top:4px;padding:10px 12px;
+  font:inherit;background:var(--panel);border:1px solid var(--borde);border-radius:8px}
+input[type=radio],input[type=checkbox]{width:18px;height:18px;vertical-align:middle;accent-color:var(--azul)}
+:focus-visible{outline:3px solid #6f93d2;outline-offset:2px}
+
+/* Consentimiento */
+details{margin:24px 0}
+summary{cursor:pointer;color:var(--azul)}
+.texto{text-align:left;max-height:280px;overflow:auto;margin-top:12px;padding:20px;
+  background:var(--panel);border:1px solid var(--borde);border-radius:8px}
+
+/* Preguntas de evaluación */
+.escala{border:0;background:var(--panel);border-radius:12px;padding:20px 12px;margin-bottom:16px}
+.escala img{margin-bottom:12px}
+.escala label{display:inline-flex;align-items:center;gap:6px;margin:4px 3px;padding:8px 12px;
+  border:1px solid var(--borde);border-radius:999px}
+.escala label:has(input:checked){border-color:var(--azul);background:#e3eaf7}
+
+/* Video */
+video{display:block;width:100%;border-radius:12px;background:#000}
+#barra{height:8px;margin-top:10px;background:var(--borde);border-radius:4px;overflow:hidden}
+#progreso{width:0;height:100%;background:var(--azul)}
+.imgvideo{border-radius:12px}
+
+/* Botones */
+button{font:inherit;font-weight:600;min-width:200px;padding:13px 32px;margin:6px;cursor:pointer;
+  border:2px solid var(--bordo);border-radius:8px;background:var(--bordo);color:#fff}
+.buttonPlay{background:var(--panel);color:var(--azul)}
+button:hover{filter:brightness(1.1)}
+button:disabled{opacity:.6;cursor:wait}
+
+/* Recuadro del formulario de ingreso */
+.tarjeta{background:var(--panel);border:1px solid var(--borde);border-radius:16px;padding:28px 24px}
+.tarjeta .texto{background:var(--fondo)}
+
+.buttonPlay{border-color:var(--azul)}
+
+@media (max-width:520px){h1{justify-content:center;font-size:1.25rem}button{width:100%;margin:6px 0}}

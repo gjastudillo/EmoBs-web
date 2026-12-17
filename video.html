@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluación de vídeos educativos</title>
+<link rel="stylesheet" href="styles/mystyles.css">
+</head>
+<body>
+<p>Haz clic en PLAY y observa con atención el video hasta que concluya.</p><video id="v"  poster="img/poster-video.png" preload="metadata" playsinline></video>
+<div id="barra"><div id="progreso"></div></div>
+<p><button id="play" class="buttonPlay">PLAY</button> <button id="sig" class="buttonContinuar">Continuar</button></p>
+<script src="js/comun.js"></script>
+<script>
+const e = leer();
+if (!e) ir("index.html");
+$("v").src = "videos/" + e.videos[e.i] + ".mp4";
+const medir = reproductor($("v"));
+$("v").onerror = () => alert("No se pudo cargar el video. Recarga la página.");
+$("sig").onclick = () => {
+  const m = medir();
+  if (!m.inicio) return alert("Antes de continuar, presiona PLAY y mira el video.");
+  delete m.inicio;
+  e.medidas = m;
+  grabar(e);
+  ir("videoSAMve.html");
+};
+</script>
+</body>
+</html>
